@@ -248,20 +248,22 @@ body.has-rail main, body.has-rail .site-footer { padding-left: var(--rail); }
 .trace-hop { display: grid; grid-template-columns: 2.6rem minmax(10rem, 13rem) 1fr auto; gap: 1rem; align-items: baseline; padding: 0.85rem 1.4rem; position: relative; transition: background 0.2s, opacity 0.5s, transform 0.5s; }
 .trace-hop:hover { background: var(--accent-soft); }
 .hop-n { color: var(--ink-3); font-size: 0.8rem; position: relative; z-index: 1; background: var(--panel); text-align: center; border-radius: 4px; }
-.hop-host { color: var(--ink); font-weight: 600; text-decoration: none; }
+.hop-host { color: var(--ink); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; min-width: 0; }
 a.hop-host:hover { color: var(--accent); }
 .hop-role { color: var(--ink-2); font-size: 0.95rem; }
 .hop-val { color: var(--accent); font-weight: 600; text-align: right; white-space: nowrap; }
-.hop-val small { display: block; font-size: 0.72rem; color: var(--ink-3); font-weight: 400; }
+.hop-val small { display: block; font-size: 0.72rem; color: var(--ink-3); font-weight: 400; white-space: normal; max-width: 13rem; margin-left: auto; }
 .is-origin .hop-host, .is-origin .hop-val { color: var(--ink-3); }
 .trace-panel.is-armed .trace-hop { opacity: 0; transform: translateX(-8px); }
-.trace-panel.is-armed.is-live .trace-hop { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 110ms); }
+.trace-panel.is-armed .trace-hop.is-in { opacity: 1; transform: none; transition-delay: 0s, calc(min(var(--d, 0), 10) * 80ms), calc(min(var(--d, 0), 10) * 80ms); }
 .packet { position: absolute; left: calc(2.15rem - 4px); width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); top: 1.4rem; z-index: 2; opacity: 0; }
 .is-live .packet { animation: travel 6s ease-in-out infinite 1.4s; }
 @keyframes travel { 0% { top: 1.4rem; opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 1.6rem); opacity: 0; } }
 @media (max-width: 760px) {
-  .trace-hop { grid-template-columns: 2.2rem 1fr auto; }
-  .hop-role { grid-column: 2 / -1; grid-row: 2; font-size: 0.88rem; }
+  .trace-hop { grid-template-columns: 2.2rem minmax(0, 1fr); row-gap: 0.25rem; }
+  .hop-val { grid-column: 2; grid-row: 2; text-align: left; white-space: normal; }
+  .hop-val small { margin-left: 0; max-width: none; }
+  .hop-role { grid-column: 2; grid-row: 3; font-size: 0.88rem; }
   .trace-list::before { left: 1.95rem; }
 }
 

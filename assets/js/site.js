@@ -55,12 +55,19 @@
     packet.setAttribute("aria-hidden", "true");
     $(".trace-list", trace).append(packet);
     trace.classList.add("is-armed");
-    new IntersectionObserver((entries, obs) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        trace.classList.add("is-live");
-        obs.disconnect();
-      }
-    }, { threshold: 0.25 }).observe(trace);
+    // Reveal each hop as it scrolls in. The list is taller than any screen, so a
+    // threshold on the whole panel never fires on phones and left it blank.
+    const hopObs = new IntersectionObserver((entries) => {
+      let n = 0;
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.style.setProperty("--d", String(n++));
+        e.target.classList.add("is-in");
+        hopObs.unobserve(e.target);
+      });
+      if (n) trace.classList.add("is-live");
+    }, { rootMargin: "0px 0px -6% 0px" });
+    $$(".trace-hop", trace).forEach((li) => hopObs.observe(li));
   }
 
   /* ------------------------------------------------------------ portrait tilt */

@@ -49,7 +49,7 @@ $sections = ['top' => 'Intro', 'trace' => 'Trace', 'work' => 'Work', 'capabiliti
     <p class="status-chip mono" title="<?= $green !== null ? 'Checked against the GitHub API ' . e(ago(date('c', $live['checked']))) : 'Open to opportunities' ?>">
       <span class="dot" aria-hidden="true"></span>
 <?php if ($green !== null): ?>
-      <span>CI green on <?= $green ?>/<?= count(projects()) ?> repos</span>
+      <span>CI green on <?= $green ?>/<?= count(array_filter(projects(), static fn (array $pr): bool => !empty($pr['repo']))) ?> repos</span>
 <?php else: ?>
       <span>available for hire</span>
 <?php endif; ?>
