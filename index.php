@@ -20,7 +20,7 @@ $token = $formReady ? contact_token($config['secret']) : '';
 $status = (string) ($_GET['contact'] ?? '');
 $statusMessage = CONTACT_MESSAGES[$status] ?? null;
 $portrait = is_file(__DIR__ . '/assets/img/portrait.webp');
-$areaNames = ['ai' => 'AI & LLM', 'ml' => 'Machine learning', 'platform' => 'Cloud & platform', 'web' => 'WordPress & web'];
+$areaNames = ['ai' => 'AI & LLM', 'ml' => 'Machine learning', 'platform' => 'Cloud & platform', 'systems' => 'Software engineering', 'web' => 'WordPress & web', 'mobile' => 'Mobile'];
 
 send_page_headers();
 header('Cache-Control: no-cache'); // the form token is time-stamped
