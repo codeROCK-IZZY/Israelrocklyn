@@ -25,7 +25,7 @@ if (preg_match('~^/notes/([a-z0-9-]+)/?$~', $path, $m)) {
     return true;
 }
 if ($path === '/resume' || $path === '/resume/') {
-    require __DIR__ . '/resume.php';
+    header('Location: /', true, 301);
     return true;
 }
 if ($path === '/insights' || $path === '/insights/') {

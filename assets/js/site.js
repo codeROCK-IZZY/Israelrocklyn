@@ -141,7 +141,6 @@
       }),
       ...(data.projects || []).map((p) => ({ label: p.title, hint: "project", href: `/work/${p.slug}`, extra: `${p.tagline} ${p.stack.join(" ")}` })),
       ...(data.notes || []).map((n) => ({ label: n.title, hint: "note", href: `/notes/${n.slug}` })),
-      { label: "Résumé (print or PDF)", hint: "page", href: "/resume" },
       { label: "GitHub profile", hint: "link", href: data.github },
       { label: "Switch colour theme", hint: "action", run: () => $("[data-theme-toggle]")?.click() },
     ];
@@ -223,7 +222,6 @@
         "  education         degrees",
         "  notes             engineering notes",
         "  contact           how to reach me",
-        "  resume            open the printable résumé",
         "  github            open GitHub",
         "  theme             switch colour theme",
         "  clear             clear the screen",
@@ -258,7 +256,6 @@
       education: () => print((data.education || []).join("\n")),
       notes: () => (data.notes || []).forEach((n) => printLink(`• ${n.title}`, `/notes/${n.slug}`)),
       contact: () => { print("Use the form below, or GitHub:"); printLink(data.github, data.github); },
-      resume: () => { print("opening /resume …", "t-ok"); window.location.href = "/resume"; },
       github: () => { print(`opening ${data.github} …`, "t-ok"); window.open(data.github, "_blank", "noopener"); },
       theme: () => { $("[data-theme-toggle]")?.click(); print(`theme: ${document.documentElement.dataset.theme}`, "t-ok"); },
       clear: () => out.replaceChildren(),

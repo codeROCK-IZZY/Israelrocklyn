@@ -114,9 +114,8 @@ foreach (notes() as $slug => $n) {
     check("note {$slug} renders", str_contains($page, '<h1>' . e($n['title']) . '</h1>'));
     check("note {$slug} is well-formed", wellformed($page) === [], implode('; ', array_slice(wellformed($page), 0, 3)));
 }
-$resume = render('resume.php');
-check('the résumé lists every project', count(array_filter(array_keys(projects()), static fn ($s) => str_contains($resume, e(projects()[$s]['title'])))) === count(projects()));
-check('the résumé carries a QR code to the site', str_contains($resume, 'qr-site.svg') && is_file(__DIR__ . '/../assets/img/qr-site.svg'));
+check('the résumé is not published', !is_file(__DIR__ . '/../resume.php') && !is_dir(__DIR__ . '/../assets/resume'));
+check('no page links to the résumé', !preg_match('~href="/resume|assets/resume/~', render('index.php')));
 check('every capability links to real projects', array_diff(array_merge(...array_values(profile()['capabilities'])), array_keys(projects())) === []);
 check('every note belongs to a real project', array_diff(array_column(notes(), 'project'), array_keys(projects())) === []);
 check('the trace covers every project once', count(array_unique(trace_order())) === count(projects()) && array_diff(trace_order(), array_keys(projects())) === []);
@@ -133,7 +132,7 @@ check('an unknown project is a 404', str_contains(render('work.php', ['slug' => 
 check('a malicious slug is a 404', str_contains(render('work.php', ['slug' => '../app/bootstrap']), 'No route to'));
 check('an unknown note is a 404', str_contains(render('note.php', ['slug' => 'nope']), 'No route to'));
 $sitemap = render('sitemap.php');
-check('the sitemap lists every page', substr_count($sitemap, '<loc>') === count(projects()) + count(notes()) + 2);
+check('the sitemap lists every page', substr_count($sitemap, '<loc>') === count(projects()) + count(notes()) + 1);
 check('the sitemap is valid XML', @simplexml_load_string($sitemap) !== false);
 
 // ---------------------------------------------------------------- analytics and the private dashboard

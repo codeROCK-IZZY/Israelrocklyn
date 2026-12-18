@@ -59,7 +59,6 @@ $sections = ['top' => 'Intro', 'trace' => 'Trace', 'work' => 'Work', 'capabiliti
       <a href="/#capabilities">Capabilities</a>
       <a href="/#notes">Notes</a>
       <a href="/#shell">Shell</a>
-      <a href="/resume">Résumé</a>
       <a href="/#contact" class="nav-cta">Contact</a>
     </nav>
     <div class="header-tools">

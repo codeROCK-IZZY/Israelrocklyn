@@ -27,7 +27,9 @@ ErrorDocument 404 /404.php
   # Clean URLs.
   RewriteRule ^work/([a-z0-9-]+)/?$ work.php?slug=$1 [L,QSA]
   RewriteRule ^notes/([a-z0-9-]+)/?$ note.php?slug=$1 [L,QSA]
-  RewriteRule ^resume/?$ resume.php [L]
+  # The résumé is no longer published: old links go to the home page, old PDF links are gone.
+  RewriteRule ^resume/?$ / [R=301,L]
+  RewriteRule ^assets/resume/ - [G,L]
   RewriteRule ^insights/?$ insights.php [L,QSA]
   RewriteRule ^sitemap\.xml$ sitemap.php [L]
   RewriteRule ^index\.php$ / [R=301,L]
