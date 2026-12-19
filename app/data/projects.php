@@ -12,6 +12,34 @@ declare(strict_types=1);
 const GH = 'https://github.com/codeROCK-IZZY/';
 
 return [
+    'clinical-records-agent' => [
+        'title' => 'Chartwise: Clinical Records Agent',
+        'area' => 'ai',
+        'featured' => true,
+        'tagline' => 'Reads a patient\'s prescriptions, lab reports, letters and FHIR files into one cited record, and Nora answers questions only from it.',
+        'problem' => 'A clinician gets a stack of documents from several places: doses change between them, the pharmacy list goes out of date, and the allergy that matters is on page three of a letter. General chat assistants answer fluently from such material but can state a dose no document contains, which is unacceptable here.',
+        'built' => [
+            'Reading for PDF tables, Word, scanned and handwriting-style prescriptions (RapidOCR with OCR-tolerant matching), text notes and FHIR; every extracted fact keeps its page and character span.',
+            'A time-aware record: current medicines from the latest clinical source, reconciliation that judges each outside list against the chart on its own date, and rule-based allergy, interaction, duplicate and lab checks that name their source.',
+            'Nora, a LangGraph agent: record tools and hybrid search, a composer that builds every answer from cited facts, optional free-model wording checked claim by claim, and actions only after the user confirms.',
+            'Identifiers masked before any model call, roles with break-the-glass access, a hash-chained audit log, encrypted chat history, an MCP server and FHIR R4 export with provenance.',
+        ],
+        'results' => [
+            ['0.997', 'medication F1 (name and strength) on a sealed set of unseen patients'],
+            ['179 / 179', 'documents filed to the right patient; current medication lists F1 1.0'],
+            ['16 / 16', 'planted safety problems caught; 0 actions from instructions hidden in documents'],
+        ],
+        'stack' => ['Python', 'LangGraph', 'LangChain', 'MCP', 'RapidOCR', 'FHIR R4', 'FastAPI', 'SQLite FTS5', 'ONNX'],
+        'image' => 'chartwise.webp',
+        'image_alt' => 'Nora answering a dose question with numbered citations beside a record that flags an out-of-date pharmacy list',
+        'repo' => GH . 'clinical-records-agent',
+        'run' => ['pip install -e ".[dev]"', 'chartwise seed dev', 'chartwise serve'],
+        'local_url' => 'http://127.0.0.1:8300',
+        'hop' => ['host' => 'records.nora', 'role' => 'Turns a patient\'s documents into one cited record', 'value' => '16 / 16', 'label' => 'planted safety problems caught'],
+        'flow' => ['Document (PDF, scan, Word, FHIR)', 'Read and OCR', 'Extract facts with spans', 'Match the patient', 'Timeline, reconciliation, safety', 'Nora: tools or search', 'Cited answer, checked'],
+        'lessons' => ['The first held-out run found that "1 cap PO" was being read as pneumonia (CAP); that run is kept as reported, and a sealed set was generated after the fix.', 'Answers are built from cited facts first; a language model may only reword them, and anything it adds that the sources don\'t support is thrown away.'],
+        'limits' => ['Synthetic, templated documents; real handwriting is much harder than handwriting-style fonts.', 'Drug, interaction and condition tables are small curated subsets, not RxNorm or a licensed interaction database.', 'The free-model answer mode has not been measured yet.'],
+    ],
     'multimodal-ai-assistant' => [
         'title' => 'Multimodal AI Assistant',
         'area' => 'ai',
