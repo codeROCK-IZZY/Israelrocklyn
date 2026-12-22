@@ -12,6 +12,35 @@ declare(strict_types=1);
 const GH = 'https://github.com/codeROCK-IZZY/';
 
 return [
+    'benefits-navigator' => [
+        'title' => 'Claimable: Benefits Navigator',
+        'area' => 'ai',
+        'featured' => true,
+        'tagline' => 'Describe a household in plain words and see which of eight U.S. benefit programs it likely qualifies for, how much, and the rule behind every answer.',
+        'problem' => 'About one in five workers who qualify for the Earned Income Tax Credit never claim it, and families miss SNAP, WIC and Medicaid the same way. The rules are spread across federal regulations, 50 state manuals and yearly tables, and every program counts income and household size differently.',
+        'built' => [
+            'A rules engine for SNAP, Medicaid, CHIP, WIC, school meals, Lifeline, the EITC and the Child Tax Credit, using fiscal year 2027 SNAP figures, 2026 poverty guidelines and 2026 tax law, with every pass or fail step citing its regulation or agency table.',
+            'A plain-language reader that turns a description into a household (hourly pay, weekly benefits, babies in months, a spouse versus a partner) and asks only for what changes the answer.',
+            'A LangGraph agent where a free model may fill only the gaps the rules left, and only with a quote from the user\'s words whose numbers produce the value. The model never decides eligibility.',
+            'An agreement benchmark against PolicyEngine US on 600 generated households (400 held out), and 60 hand-written descriptions (40 held out) for the reader.',
+        ],
+        'results' => [
+            ['100%', 'agreement with PolicyEngine US on SNAP, EITC and Child Tax Credit eligibility, 400 held-out households'],
+            ['94.8%', 'of held-out households agree on all eight programs at once'],
+            ['97.8%', 'of fields read correctly from held-out descriptions with verified model help (96.8% rules only)'],
+        ],
+        'stack' => ['Python', 'LangGraph', 'FastAPI', 'Pydantic', 'PolicyEngine US (offline reference)', 'AWS Lambda'],
+        'image' => 'claimable.webp',
+        'image_alt' => 'Claimable results for a single mother of two in Ohio: seven programs worth about $19,784 a year, with SNAP worked out step by step and each step\'s source',
+        'repo' => GH . 'benefits-navigator',
+        'run' => ['pip install -e ".[dev]"', 'uvicorn claimable.api:create_app --factory'],
+        'local_url' => '',
+        'live_url' => 'https://mn3hwv5nncxk3dhl7n5lf3zfrq0btoyv.lambda-url.us-east-1.on.aws/',
+        'hop' => ['host' => 'claim.able', 'role' => 'Finds the benefits a household is missing', 'value' => '94.8%', 'label' => 'held-out households agreeing on all 8 programs'],
+        'flow' => ['Household description', 'Rule reader with quotes', 'Ask only what is missing', 'Optional model fill, quotes checked', 'Rules engine, 8 programs', 'Steps, sources, where to apply'],
+        'lessons' => ['Comparing against an independent model found real bugs, including EITC phase-out figures typed one bracket off and a wrong EITC formula, that hand-written tests had confirmed.', 'The reference had to be told to use only what the family reported: it otherwise adds TANF, SSI and child care subsidies it expects the family to receive.'],
+        'limits' => ['Federal programs and their state options only: no state tax credits, TANF, SSI or housing help.', 'SNAP work rules and Georgia Medicaid\'s work hours are explained but not tested.', 'The reader is fitted to its development descriptions: 75% of held-out descriptions were read fully right.'],
+    ],
     'clinical-trial-matcher' => [
         'title' => 'TrialScout: Clinical Trial Matcher',
         'area' => 'ai',
