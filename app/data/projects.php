@@ -38,7 +38,7 @@ return [
         'live_url' => 'https://mn3hwv5nncxk3dhl7n5lf3zfrq0btoyv.lambda-url.us-east-1.on.aws/',
         'hop' => ['host' => 'claim.able', 'role' => 'Finds the benefits a household is missing', 'value' => '94.8%', 'label' => 'held-out households agreeing on all 8 programs'],
         'flow' => ['Household description', 'Rule reader with quotes', 'Ask only what is missing', 'Optional model fill, quotes checked', 'Rules engine, 8 programs', 'Steps, sources, where to apply'],
-        'lessons' => ['Comparing against an independent model found real bugs, including EITC phase-out figures typed one bracket off and a wrong EITC formula, that hand-written tests had confirmed.', 'The reference had to be told to use only what the family reported: it otherwise adds TANF, SSI and child care subsidies it expects the family to receive.'],
+        'lessons' => ['Comparing against an independent model found real bugs: EITC phase-out figures typed one bracket off (a hand-written test, built from the same figures, had agreed with them) and a wrong EITC formula.', 'The reference had to be told to use only what the family reported: it otherwise adds TANF, SSI and child care subsidies it expects the family to receive.'],
         'limits' => ['Federal programs and their state options only: no state tax credits, TANF, SSI or housing help.', 'SNAP work rules and Georgia Medicaid\'s work hours are explained but not tested.', 'The reader is fitted to its development descriptions: 75% of held-out descriptions were read fully right.'],
     ],
     'clinical-trial-matcher' => [
