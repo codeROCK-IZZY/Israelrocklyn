@@ -12,6 +12,36 @@ declare(strict_types=1);
 const GH = 'https://github.com/codeROCK-IZZY/';
 
 return [
+    'crop-doctor' => [
+        'title' => 'Leafcheck: Leaf Disease Checker',
+        'area' => 'ai',
+        'featured' => true,
+        'tagline' => 'Photograph a sick leaf and see the closest matches among 27 conditions on 13 crops, how sure the model is, and what university extension services say to do.',
+        'problem' => 'The FAO estimates that up to 40% of food crops are lost to plant pests and diseases each year. Most growers have no plant pathologist nearby, and the well-known plant disease models are trained on lab photos of single leaves on plain backgrounds, which fall apart on real photos.',
+        'built' => [
+            'A frozen DINOv2 image model (ONNX Runtime, CPU only) with a logistic-regression head trained on 2,334 real field photos (PlantDoc), its settings chosen by 5-fold cross-validation.',
+            'Answers that admit doubt: "fairly sure" only when cross-validated answers at that level were right 90% of the time, "not sure" with the three closest options otherwise, and "won\'t guess" when a photo looks nothing like the training leaves.',
+            'A guide for every condition written from University of Minnesota Extension, UC IPM, Penn State and UF/IFAS pages, each step linked to its source, with late blight flagged as urgent.',
+            'A phone-first page that shrinks the photo and strips its location data in the browser; photos are checked in memory and never stored.',
+            'An evaluation with the splits frozen first, near-copies of training photos listed, and the held-out photos scored once.',
+        ],
+        'results' => [
+            ['97% → 44%', 'a lab-photo model on lab photos versus real field photos, the gap this project is built around'],
+            ['78% / 98%', 'first guess / top three on 236 held-out field photos when told the plant (70% / 97% without)'],
+            ['89%', 'of "fairly sure" answers right; 99 of 100 non-leaf photos refused'],
+        ],
+        'stack' => ['Python', 'DINOv2', 'ONNX Runtime', 'scikit-learn', 'FastAPI', 'AWS Lambda'],
+        'image' => 'leafcheck.webp',
+        'image_alt' => 'Leafcheck on a crabapple leaf with orange spots: "Fairly sure, looks most like cedar-apple rust" at an 80% match, with apple scab next, and extension guidance below',
+        'repo' => GH . 'crop-doctor',
+        'run' => ['pip install -e ".[dev]"', 'bash scripts/fetch_model.sh', 'uvicorn leafcheck.api:create_app --factory'],
+        'local_url' => '',
+        'live_url' => 'https://aiuhtu64amwzsh6aqy4ufwzczq0vmhbi.lambda-url.us-east-1.on.aws/',
+        'hop' => ['host' => 'leaf.check', 'role' => 'Names what is wrong with a leaf, or says it is not sure', 'value' => '78%', 'label' => 'first guess right on held-out field photos, plant given'],
+        'flow' => ['Leaf photo, shrunk in the browser', 'DINOv2 description (frozen)', 'Classifier over 27 conditions', 'Sure, not sure, or won\'t guess', 'Extension guidance with sources'],
+        'lessons' => ['A classifier trained on lab photos scored 97% on lab photos and 44% on real ones, and adding 6,750 lab photos to the field photos made cross-validated accuracy worse. Training data has to look like what users will send.', 'Refusing photos that aren\'t leaves is easy; refusing diseases the model was never taught is not: 15% of them got a confident wrong name, which the README and the page say plainly.'],
+        'limits' => ['13 crops and 27 conditions only; no pests, nutrient problems, roots or fruit.', 'No healthy corn, potato or squash photos in the training data, so those leaves can\'t be called healthy (12 of 20 healthy corn leaves were called blight).', 'Tomato bacterial spot (0 of 9) and mosaic virus (2 of 10) are often mistaken for look-alikes.'],
+    ],
     'scam-shield' => [
         'title' => 'Second Look: Scam Text Checker',
         'area' => 'ai',
