@@ -12,6 +12,35 @@ declare(strict_types=1);
 const GH = 'https://github.com/codeROCK-IZZY/';
 
 return [
+    'clinical-trial-matcher' => [
+        'title' => 'TrialScout: Clinical Trial Matcher',
+        'area' => 'ai',
+        'featured' => true,
+        'tagline' => 'Describe a patient in plain words and see which recruiting clinical trials fit, criterion by criterion, with the evidence for each verdict.',
+        'problem' => 'For more than half of cancer patients no trial is available for their cancer type and stage where they are treated, and finding the ones that exist means reading pages of free-text eligibility criteria one study at a time. Search engines match the disease name but say nothing about whether this patient could actually take part.',
+        'built' => [
+            'Live search of the ClinicalTrials.gov API for trials recruiting now, ranked against the whole patient description.',
+            'A per-criterion screen: each inclusion and exclusion item marked met, conflict or not mentioned, citing the patient\'s own words, with negation and disease types handled ("no brain metastases" is not evidence of them).',
+            'A LangGraph agent with an optional free-model review that only counts a verdict if it quotes the description word for word; identifiers are masked before any model call.',
+            'A benchmark on TREC 2022 (50 patients, 35,394 expert judgements): BM25, bge-small embeddings, a cross-encoder and the rule screen, each switched on and off, with topics held out before any ranking code existed.',
+        ],
+        'results' => [
+            ['0.513', 'NDCG@10 on held-out TREC 2022 topics, vs 0.413 for keyword search'],
+            ['4.5 / 10', 'top-ranked trials the patient is eligible for, on average (3.3 with keywords alone)'],
+            ['0.453 → 0.351', 'a general-purpose re-ranker made ranking worse, so it was left out'],
+        ],
+        'stack' => ['Python', 'LangGraph', 'MCP', 'FastAPI', 'BM25', 'ONNX embeddings', 'ClinicalTrials.gov API', 'AWS Lambda'],
+        'image' => 'trialscout.webp',
+        'image_alt' => 'TrialScout results for a type 2 diabetes description, with one trial\'s criteria checked against the patient\'s words',
+        'repo' => GH . 'clinical-trial-matcher',
+        'run' => ['pip install -e ".[dev]"', 'trialscout serve'],
+        'local_url' => '',
+        'live_url' => 'https://75hzjrywze3gcawr3rnh7j6uby0pabvg.lambda-url.us-east-1.on.aws/',
+        'hop' => ['host' => 'trials.scout', 'role' => 'Matches a patient to trials recruiting now', 'value' => '0.513', 'label' => 'held-out NDCG@10 on TREC 2022'],
+        'flow' => ['Patient description', 'Age, sex, negations', 'ClinicalTrials.gov search', 'Rank by relevance', 'Screen every criterion', 'Optional model review, quotes checked', 'Ranked trials with evidence'],
+        'lessons' => ['A re-ranker trained on web search queries made ranking worse on long case descriptions; it was measured, reported and left out.', 'Using the rule screen to reorder results also hurt: matching words in inclusion criteria is not eligibility, so the screen is shown to the person instead of trusted for ordering.'],
+        'limits' => ['The screen matches words, not values: numeric thresholds and time windows are not evaluated.', 'The live demo ranks with keywords plus age and sex (0.439 on test), not the hybrid, because embedding trials per search is too slow on Lambda.', 'TREC numbers use the 26,584 judged trials, not the full snapshot, so they are not comparable with the TREC leaderboard.'],
+    ],
     'clinical-records-agent' => [
         'title' => 'Chartwise: Clinical Records Agent',
         'area' => 'ai',
