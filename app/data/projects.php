@@ -12,6 +12,36 @@ declare(strict_types=1);
 const GH = 'https://github.com/codeROCK-IZZY/';
 
 return [
+    'scam-shield' => [
+        'title' => 'Second Look: Scam Text Checker',
+        'area' => 'ai',
+        'featured' => true,
+        'tagline' => 'Paste a text you are not sure about and see the exact words that are warning signs, where any link really goes, and what to do next.',
+        'problem' => 'People in the U.S. reported $470 million in losses to text scams in 2024, more than five times the 2020 number (FTC). The standard advice, "don\'t click, check with the company", only helps once someone already suspects the message, and most checkers answer with a score instead of a reason a person can see for themselves.',
+        'built' => [
+            '24 warning-sign rules written from FTC, FBI and carrier guidance (code theft, gift-card payment, unpaid tolls, parcel fees, job offers, "wrong number" openers), each tied to the exact words it quotes.',
+            'A link reader that never opens links: it finds the real domain (including "hxxps://" and "example[.]com" forms) and flags look-alikes of 33 commonly impersonated brands and agencies, throwaway endings, shorteners and app downloads.',
+            'A text model (TF-IDF and logistic regression, trained with scikit-learn, run in plain Python) that only corroborates: a warning always needs a quoted reason.',
+            'A LangGraph agent with an optional free-model second opinion that can only add caution, only with quotes that are really in the message, and never sees phone numbers or emails.',
+            'An evaluation on a frozen held-out split, 80 ordinary modern texts and 47 scam messages quoted word for word by U.S. agencies, each run once.',
+        ],
+        'results' => [
+            ['0 / 80', 'ordinary modern texts warned about, where the text model alone flagged 40% and 22.5% of the two sets'],
+            ['83%', 'of held-out scam texts warned about, with 0.9% of ordinary texts'],
+            ['58%', 'of complete agency-published scam messages warned about; the README lists what it misses'],
+        ],
+        'stack' => ['Python', 'LangGraph', 'FastAPI', 'scikit-learn', 'TF-IDF + logistic regression', 'AWS Lambda'],
+        'image' => 'second-look.webp',
+        'image_alt' => 'Second Look checking a fake E-ZPass toll text: "Looks like a scam", with the link, "unpaid toll", "late fee" and "within 12 hours" highlighted and explained',
+        'repo' => GH . 'scam-shield',
+        'run' => ['pip install -e ".[dev]"', 'uvicorn secondlook.api:create_app --factory'],
+        'local_url' => '',
+        'live_url' => 'https://xun7w3ieoxqhwbu4snhyz6r7ee0xlkyr.lambda-url.us-east-1.on.aws/',
+        'hop' => ['host' => 'second.look', 'role' => 'Shows why a text looks like a scam', 'value' => '0 / 80', 'label' => 'ordinary modern texts wrongly flagged'],
+        'flow' => ['Pasted message', 'Link reader, never opens links', '24 warning-sign rules with quotes', 'Text model corroborates', 'Optional second opinion, quotes checked', 'Verdict, reasons, next steps'],
+        'lessons' => ['A text model with 0.996 AUC on its benchmark flagged 40% of ordinary modern texts: in the 2010s training data, any number or link meant spam. Testing on today\'s messages, not just the benchmark, changed the design.', 'Freezing a second set of modern texts before fixing anything kept the fix honest: it scored 0 false alarms on texts it had never been tuned on.'],
+        'limits' => ['On complete scam messages published by U.S. agencies it warned on 58%: call-back lures without links and fake payment notices are missed.', 'English and U.S.-centred, and it sees only the text, not the sender.', 'The AI second opinion was not measured: the free models were rate-limited during the one-time runs.'],
+    ],
     'benefits-navigator' => [
         'title' => 'Claimable: Benefits Navigator',
         'area' => 'ai',
